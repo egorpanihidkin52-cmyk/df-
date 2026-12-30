@@ -1,0 +1,216 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Профиль пользователя, настройки уведомлений и приватности",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Отображаемое имя" },
+        "email": { "type": "string", "description": "Email пользователя" },
+        "photoUrl": { "type": "string", "description": "URL аватара (опционально)" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "Роль доступа (защищена сервером)" },
+        "priceDropAlerts": { "type": "boolean" },
+        "newOfferAlerts": { "type": "boolean" },
+        "recommendationAlerts": { "type": "boolean" },
+        "notificationFrequency": { "type": "string", "enum": ["instant", "daily", "weekly", "off"] },
+        "saveSearchHistory": { "type": "boolean" },
+        "shareUsageDiagnostics": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "email", "role", "priceDropAlerts", "newOfferAlerts", "recommendationAlerts", "notificationFrequency", "saveSearchHistory", "shareUsageDiagnostics", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Избранный товар с отслеживанием цены",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "storeName": { "type": "string" },
+        "trackedPriceRub": { "type": "integer" },
+        "targetPriceRub": { "type": "integer" },
+        "productUrl": { "type": "string" },
+        "alertEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "title", "brand", "category", "storeName", "trackedPriceRub", "targetPriceRub", "alertEnabled", "createdAt", "updatedAt"]
+    },
+    "SearchHistoryEntry": {
+      "title": "SearchHistoryEntry",
+      "description": "История поисковых запросов пользователя",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "query": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "query", "category", "createdAt"]
+    },
+    "RecentlyViewedItem": {
+      "title": "RecentlyViewedItem",
+      "description": "Последний просмотренный товар",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "storeName": { "type": "string" },
+        "priceRub": { "type": "integer" },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "title", "brand", "category", "storeName", "priceRub", "viewedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Сообщение в чате SmartPrice AI",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["user", "ai"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conversationId", "sender", "text", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Уведомление пользователя о ценах и рекомендациях",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["price_drop", "new_offer", "recommendation", "system"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "productId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "body", "read", "createdAt"]
+    },
+    "ReviewAnalysisRecord": {
+      "title": "ReviewAnalysisRecord",
+      "description": "Результат AI-анализа реальных отзывов покупателей",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "sourceName": { "type": "string" },
+        "sourceReliability": { "type": "string" },
+        "reviewsCount": { "type": "integer" },
+        "overallRating": { "type": "number" },
+        "rawReviewsText": { "type": "string" },
+        "aiSummary": { "type": "string" },
+        "pros": { "type": "array" },
+        "cons": { "type": "array" },
+        "verdict": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productTitle", "sourceName", "sourceReliability", "reviewsCount", "overallRating", "rawReviewsText", "aiSummary", "pros", "cons", "verdict", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Категория товаров, управляемая администратором",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "iconKey", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Recommendation": {
+      "title": "Recommendation",
+      "description": "Рекомендация товаров (управляется администратором)",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "category": { "type": "string" },
+        "reason": { "type": "string" },
+        "targetBudgetRub": { "type": "integer" },
+        "productUrl": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "category", "reason", "targetBudgetRub", "active", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Товар с проверенными предложениями и историей цен (добавляется админом или backend-интеграцией)",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "category": { "type": "string" },
+        "specs": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "integer" },
+        "offers": { "type": "array" },
+        "priceHistory": { "type": "array" },
+        "popular": { "type": "boolean" },
+        "greatDeal": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "brand", "model", "category", "specs", "rating", "reviewsCount", "offers", "priceHistory", "popular", "greatDeal", "createdAt", "updatedAt"]
+    },
+    "StoreIntegration": {
+      "title": "StoreIntegration",
+      "description": "Статус подключения магазина",
+      "type": "object",
+      "properties": {
+        "storeKey": { "type": "string" },
+        "displayName": { "type": "string" },
+        "status": { "type": "string", "enum": ["not_configured", "connected", "error", "rate_limited"] },
+        "apiEndpoint": { "type": "string" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeKey", "displayName", "status", "notes", "updatedAt"]
+    },
+    "ServerLog": {
+      "title": "ServerLog",
+      "description": "Журнал ошибок приложения и интеграций",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "severity": { "type": "string", "enum": ["info", "warning", "error"] },
+        "source": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "severity", "source", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Профиль пользователя" },
+    "/users/{userId}/favorites/{favoriteId}": { "schema": { "$ref": "#/entities/FavoriteItem" }, "description": "Избранные товары" },
+    "/users/{userId}/search_history/{entryId}": { "schema": { "$ref": "#/entities/SearchHistoryEntry" }, "description": "История поиска" },
+    "/users/{userId}/recently_viewed/{itemId}": { "schema": { "$ref": "#/entities/RecentlyViewedItem" }, "description": "Недавно просмотренные" },
+    "/users/{userId}/chat_messages/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "История чата SmartPrice AI" },
+    "/users/{userId}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/AppNotification" }, "description": "Уведомления" },
+    "/users/{userId}/review_analyses/{analysisId}": { "schema": { "$ref": "#/entities/ReviewAnalysisRecord" }, "description": "Сохранённые анализы отзывов" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Категории товаров" },
+    "/recommendations/{recId}": { "schema": { "$ref": "#/entities/Recommendation" }, "description": "Рекомендации" },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Каталог товаров" },
+    "/store_integrations/{storeId}": { "schema": { "$ref": "#/entities/StoreIntegration" }, "description": "Статусы интеграций магазинов" },
+    "/server_logs/{logId}": { "schema": { "$ref": "#/entities/ServerLog" }, "description": "Журнал ошибок" }
+  }
+}

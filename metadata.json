@@ -1,0 +1,6 @@
+{
+  "name": "SmartPrice by EF",
+  "description": "Интеллектуальный поиск товаров, сравнение цен, анализ отзывов и AI-помощник покупок.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
